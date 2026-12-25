@@ -1169,7 +1169,8 @@ const icon = (name, className = "tool") => {
 
 const capitalize = (text) => text.charAt(0).toLocaleUpperCase(S.locale) + text.slice(1);
 
-const monthTitle = (date) => capitalize(date.toLocaleDateString(S.locale, {month: "long", year: "numeric"}));
+// "Декабрь 2026": with the year in the format Russian adds "г."
+const monthTitle = (date) => `${capitalize(date.toLocaleDateString(S.locale, {month: "long"}))} ${date.getFullYear()}`;
 
 // Joins labels into one phrase: "Выполнено, понравилось, в самый раз"
 const phrase = (parts) =>

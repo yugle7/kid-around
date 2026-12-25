@@ -37,7 +37,7 @@
     </symbol>
 
     <symbol id="download" viewBox="0 0 24 24">
-        <path d="M12 2v11M7 10l5 5 5-5M5 20h14"/>
+        <path d="M4 15v1a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-1M12 5v10M8.5 11.5L12 15l3.5-3.5"/>
     </symbol>
 
     <symbol id="share" viewBox="0 0 24 24">
@@ -48,7 +48,7 @@
     </symbol>
 
     <symbol id="upload" viewBox="0 0 24 24">
-        <path d="M12 16V5M7 8l5-5 5 5M5 20h14"/>
+        <path d="M4 15v1a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-1M12 16V6M8.5 9.5L12 6l3.5 3.5"/>
     </symbol>
 
     <symbol id="refresh" viewBox="0 0 24 24">
