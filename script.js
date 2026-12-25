@@ -2160,7 +2160,7 @@ const renderCalendar = () => {
     const entries = diaryEntries(child.id);
     const dayList = entries.filter((entry) => entry.date === selectedDate);
     calendarEl.replaceChildren(getCalendarPage(0, entries));
-    chosenDay.textContent = capitalize(formatDate(selectedDate, {weekday: "long", day: "numeric", month: "long"}));
+    chosenDay.textContent = formatDate(selectedDate, {day: "numeric", month: "long"});
     dayEntries.replaceChildren(
         ...(dayList.length
             ? dayList.map(diaryItem)
