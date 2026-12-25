@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="theme-color" content="#f7f6f4" media="(prefers-color-scheme: light)"/>
+    <meta name="theme-color" content="#2a2a2a" media="(prefers-color-scheme: dark)"/>
+    <meta name="description"
+          content="Идеи для игр с ребенком на каждый день"/>
+
+    <title>Вокруг малыша</title>
+
+    <link rel="manifest" href="manifest.ru.webmanifest"/>
+    <link rel="stylesheet" href="styles.css"/>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+    <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+</head>
+<body>
+
+<header id="top" class="width-500 hidden">
+    <div id="top-selected" class="row gap-10 pad-20">
+        <button id="child-select" class="select" type="button" data-i18n-aria-label="nextChild">
+            <span class="select-value"></span>
+        </button>
+        <span id="child-age" class="help small"></span>
+    </div>
+    <div id="top-children" class="row gap-10 pad-20 hidden">
+        <button id="plus" class="icon-button add-child" type="button" data-i18n-aria-label="addChild">
+            <svg class="tool">
+                <use href="sprite.svg#plus"></use>
+            </svg>
+        </button>
+        <div id="child-names" class="chips tabs grow"></div>
+    </div>
+</header>
+
+<main>
+
+    <!-- ==========================================================================
+         КАЛЕНДАРЬ
+         ========================================================================== -->
+
+    <section id="calendar-page" class="width-500 safe hidden">
+        <div id="calendar-welcome" class="pad-20 col gap-20 hidden">
+            <h2 data-i18n="welcomeTitle"></h2>
+            <p data-i18n="welcomeText"></p>
+            <p class="help small" data-i18n="localDataNote"></p>
+            <button class="tap add-child" data-i18n="addChild"></button>
+        </div>
+
+        <div id="calendar-main" class="col gap-20">
+            <div id="backup" class="warning hidden">
+                <p class="small" data-i18n="backupText"></p>
+                <div class="row gap-20">
+                    <button id="backup-save" class="accent" type="button" data-i18n="backupSave"></button>
+                    <button id="backup-later" class="help" type="button" data-i18n="backupLater"></button>
+                </div>
+            </div>
+            <div id="calendar"></div>
+            <h3 id="chosen-day" class="accent center"></h3>
+            <div id="day-entries"></div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         ЗАНЯТИЕ
+         ========================================================================== -->
+
+    <section id="activity-page" class="hidden">
+        <div class="scroll">
+            <div class="width-500 col gap-20 pad-20 cta-space">
+                <div id="activity-welcome" class="col gap-20 hidden">
+                    <h2 data-i18n="welcomeTitle"></h2>
+                    <p data-i18n="welcomeText"></p>
+                    <p class="help small" data-i18n="localDataNote"></p>
+                    <button class="tap add-child" data-i18n="addChild"></button>
+                </div>
+
+                <div id="activity-main" class="col gap-20">
+                    <div id="activity-input" class="input-row">
+                        <div class="row gap-10">
+                            <button id="fb-date" type="button" aria-haspopup="dialog"
+                                    data-i18n-aria-label="selectDate">
+                                <span id="fb-date-value" class="accent small"></span>
+                            </button>
+                            <button id="fb-time" type="button" aria-haspopup="dialog"
+                                    data-i18n-aria-label="selectTime">
+                                <span id="fb-time-value" class="accent small"></span>
+                            </button>
+                        </div>
+                        <div class="text-field">
+                            <input id="activity-name" class="input" type="text" enterkeyhint="search" maxlength="80"
+                                   autocomplete="off"
+                                   data-i18n-placeholder="activityName" data-i18n-aria-label="activityName">
+                            <button id="activity-name-clear" class="clear hidden" type="button"
+                                    data-i18n-aria-label="clear">
+                                <svg class="tool">
+                                    <use href="sprite.svg#close"></use>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="input-actions">
+                            <button id="activity-search" class="icon-button" type="button"
+                                    data-i18n-aria-label="searchActivity">
+                                <svg class="tool">
+                                    <use href="sprite.svg#search"></use>
+                                </svg>
+                            </button>
+                            <button id="activity-add" class="icon-button" type="button"
+                                    data-i18n-aria-label="createActivity">
+                                <svg class="tool">
+                                    <use href="sprite.svg#plus"></use>
+                                </svg>
+                            </button>
+                            <button id="activity-refresh" class="icon-button" type="button"
+                                    data-i18n-aria-label="another">
+                                <svg class="tool">
+                                    <use href="sprite.svg#refresh"></use>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="activity-suggestions" class="col gap-5"></div>
+                    </div>
+
+                    <div id="quick-conditions" class="chips" role="group" data-i18n-aria-label="quickTitle"></div>
+
+                    <p id="activity-no-result" class="empty hidden"></p>
+                    <article id="activity-head" class="activity"></article>
+
+                    <div id="shared-actions" class="col gap-20 hidden">
+                        <p id="shared-note" class="help small"></p>
+                        <button id="shared-play" class="tap" type="button" data-i18n="playShared"></button>
+                        <button id="shared-add-child" class="tap add-child" type="button" data-i18n="addChild"></button>
+                    </div>
+
+                    <div id="play-actions" class="row gap-10">
+                        <button id="fb-timer" class="tap grow" type="button"></button>
+                        <button id="played" class="tap selected grow" type="button" data-i18n="played"></button>
+                    </div>
+
+                    <section id="feedback-form" class="col gap-15 hidden">
+                        <div id="fb-children-field" class="field">
+                            <span class="label" data-i18n="whoPlayed"></span>
+                            <div id="fb-children" class="chips" role="group" data-i18n-aria-label="whoPlayed"></div>
+                        </div>
+                        <div id="fb-interest-field" class="col gap-10">
+                            <h3 data-i18n="feedbackTitle"></h3>
+                            <div id="fb-interest" role="group" data-i18n-aria-label="feedbackTitle"></div>
+                        </div>
+                        <details id="fb-details">
+                            <summary>
+                                <svg class="plus">
+                                    <use href="sprite.svg#plus"></use>
+                                </svg>
+                                <svg class="minus">
+                                    <use href="sprite.svg#minus"></use>
+                                </svg>
+                                <span data-i18n="moreFeedback"></span>
+                            </summary>
+                            <div class="col gap-20">
+                                <div class="field">
+                                    <label class="row gap-10" for="fb-status">
+                                        <span data-i18n="feedbackStatus"></span> <span>—</span>
+                                        <span id="fb-status-value"></span>
+                                    </label>
+                                    <input type="range" id="fb-status" min="0" max="3" step="1" value="3">
+                                </div>
+                                <div id="fb-reason-field" class="field">
+                                    <span class="label" data-i18n="feedbackReason"></span>
+                                    <div id="fb-reason" class="chips" role="group"
+                                         data-i18n-aria-label="feedbackReason"></div>
+                                </div>
+                                <div id="fb-observed" class="field">
+                                    <label class="row gap-10" for="fb-difficulty">
+                                        <span data-i18n="feedbackDifficulty"></span> <span>—</span>
+                                        <span id="fb-difficulty-value"></span>
+                                    </label>
+                                    <input type="range" id="fb-difficulty" min="0" max="3" step="1" value="3">
+                                </div>
+                                <div class="field">
+                                    <label class="row gap-10" for="fb-duration">
+                                        <span data-i18n="actualDuration"></span> <span>—</span>
+                                        <span id="fb-duration-value"></span>
+                                    </label>
+                                    <input type="range" id="fb-duration" min="0" max="60" step="1" value="0">
+                                </div>
+                                <label class="field">
+                                    <span class="label" data-i18n="comment"></span>
+                                    <textarea id="fb-comment" class="input" rows="2" maxlength="300"
+                                              data-i18n-placeholder="commentPlaceholder"></textarea>
+                                </label>
+                                <button id="activity-delete" class="red" type="button" data-i18n="deleteEntry"></button>
+                            </div>
+                        </details>
+                    </section>
+
+                    <article id="activity-body" class="activity"></article>
+                </div>
+            </div>
+        </div>
+
+        <button id="activity-confirm" class="fab-round hidden" type="button" data-i18n-aria-label="save">
+            <svg class="tool">
+                <use href="sprite.svg#ok"></use>
+            </svg>
+        </button>
+        <button id="activity-cancel" class="fab-close" type="button" data-i18n-aria-label="close">
+            <svg class="tool">
+                <use href="sprite.svg#close"></use>
+            </svg>
+        </button>
+    </section>
+
+    <!-- ==========================================================================
+         ПОИСК ЗАНЯТИЙ
+         ========================================================================== -->
+
+    <section id="search-page" class="hidden">
+        <div class="scroll">
+            <div class="width-500 col gap-20 pad-20">
+                <div class="row gap-10">
+                    <button id="search-back" class="icon-button" type="button" data-i18n-aria-label="close">
+                        <svg class="tool">
+                            <use href="sprite.svg#prev"></use>
+                        </svg>
+                    </button>
+                    <div class="text-field">
+                        <input id="search" class="input" type="text" autocomplete="off" enterkeyhint="search"
+                               data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchPlaceholder">
+                        <button id="search-clear" class="clear hidden" data-i18n-aria-label="clear">
+                            <svg class="tool">
+                                <use href="sprite.svg#close"></use>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="filter-area" class="chips tabs" role="group" data-i18n-aria-label="filterArea"></div>
+                <div class="field">
+                    <label class="row gap-10" for="filter-age">
+                        <span data-i18n="filterAge"></span> <span>—</span>
+                        <span id="filter-age-value"></span>
+                    </label>
+                    <input type="range" id="filter-age" min="0" max="12" step="1" value="0">
+                </div>
+                <div class="field">
+                    <label class="row gap-10" for="filter-duration">
+                        <span data-i18n="filterDuration"></span> <span>—</span>
+                        <span id="filter-duration-value"></span>
+                    </label>
+                    <input type="range" id="filter-duration" min="0" max="4" step="1" value="0">
+                </div>
+                <div class="field">
+                    <span class="label" data-i18n="filterInterest"></span>
+                    <div id="filter-interest" class="chips" role="group" data-i18n-aria-label="filterInterest"></div>
+                </div>
+                <p id="catalogue-status" class="help small"></p>
+                <ul id="activity-list" class="list"></ul>
+                <p id="activity-empty" class="empty hidden" data-i18n="nothingFound"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         НОВОЕ ЗАНЯТИЕ
+         ========================================================================== -->
+
+    <section id="create-page" class="hidden">
+        <div class="scroll">
+            <div class="width-500 col gap-20 pad-20 cta-space">
+                <label class="field">
+                    <span class="label" data-i18n="activityName"></span>
+                    <input id="create-title" class="input" type="text" maxlength="80" autocomplete="off">
+                </label>
+                <label class="field">
+                    <span class="label" data-i18n="descriptionLabel"></span>
+                    <textarea id="create-description" class="input" rows="3" maxlength="400"></textarea>
+                </label>
+                <label class="field">
+                    <span class="label" data-i18n="durationMinutes"></span>
+                    <input id="create-duration" class="input mono" type="number" inputmode="numeric" min="1"
+                           max="240" step="5" value="10">
+                </label>
+                <div class="field">
+                    <label class="row gap-10" for="create-age-min">
+                        <span data-i18n="ageFrom"></span> <span>—</span>
+                        <span id="create-age-min-value"></span>
+                    </label>
+                    <input type="range" id="create-age-min" min="0" max="96" step="1" value="0">
+                </div>
+                <div class="field">
+                    <label class="row gap-10" for="create-age-max">
+                        <span data-i18n="ageTo"></span> <span>—</span>
+                        <span id="create-age-max-value"></span>
+                    </label>
+                    <input type="range" id="create-age-max" min="0" max="96" step="1" value="0">
+                </div>
+                <div class="field">
+                    <span class="label" data-i18n="developmentAreas"></span>
+                    <div id="create-areas" class="chips" role="group" data-i18n-aria-label="developmentAreas"></div>
+                </div>
+                <div class="field">
+                    <span class="label" data-i18n="interestsTitle"></span>
+                    <div id="create-interests" class="chips" role="group" data-i18n-aria-label="interestsTitle"></div>
+                </div>
+                <div class="field">
+                    <span class="label" data-i18n="place"></span>
+                    <div id="create-environment" class="chips" role="group" data-i18n-aria-label="place"></div>
+                </div>
+                <label class="field">
+                    <span class="label" data-i18n="instructions"></span>
+                    <textarea id="create-instructions" class="input" rows="4" maxlength="1200"></textarea>
+                </label>
+                <label class="field">
+                    <span class="label" data-i18n="safety"></span>
+                    <textarea id="create-safety" class="input" rows="3" maxlength="800"></textarea>
+                </label>
+                <button id="create-delete" class="red" type="button" data-i18n="deleteActivity"></button>
+            </div>
+        </div>
+
+        <button id="create-save" class="fab-round" type="button" data-i18n-aria-label="save">
+            <svg class="tool">
+                <use href="sprite.svg#ok"></use>
+            </svg>
+        </button>
+        <button id="create-cancel" class="fab-close" type="button" data-i18n-aria-label="close">
+            <svg class="tool">
+                <use href="sprite.svg#close"></use>
+            </svg>
+        </button>
+    </section>
+
+    <!-- ==========================================================================
+         СТАТИСТИКА
+         ========================================================================== -->
+
+    <section id="stats-page" class="width-500 pad-20 safe hidden">
+        <div id="stats-content">
+            <div id="stats-period" class="segment" role="group" data-i18n-aria-label="statsPeriod">
+                <button type="button" data-period="day" data-i18n="day"></button>
+                <button type="button" data-period="week" data-i18n="week"></button>
+                <button type="button" data-period="month" data-i18n="month"></button>
+            </div>
+            <div id="stats-range">
+                <button type="button" data-add="-1" data-i18n-aria-label="previousPeriod">
+                    <svg>
+                        <use href="sprite.svg#prev"></use>
+                    </svg>
+                </button>
+                <span id="range-label"></span>
+                <button type="button" data-add="1" data-i18n-aria-label="nextPeriod">
+                    <svg>
+                        <use href="sprite.svg#next"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="card">
+                <h3><span data-i18n="timeTitle"></span><span class="value help small"></span></h3>
+                <div id="time-chart" class="chart"></div>
+            </div>
+            <div class="card">
+                <h3><span data-i18n="frequencyTitle"></span><span class="value help small"></span></h3>
+                <div id="frequency-chart" class="chart"></div>
+            </div>
+            <div class="card">
+                <h3><span data-i18n="areasTitle"></span></h3>
+                <div id="areas-chart" class="chart"></div>
+            </div>
+            <div class="card">
+                <h3><span data-i18n="feedbackTrendTitle"></span><span class="value help small"></span></h3>
+                <div id="feedback-chart" class="chart"></div>
+            </div>
+            <div class="card">
+                <h3><span data-i18n="positiveTitle"></span></h3>
+                <div id="liked-mode" class="chips tabs" role="group" data-i18n-aria-label="positiveTitle"></div>
+                <div id="liked-chart" class="chart"></div>
+            </div>
+            <div class="card">
+                <h3><span data-i18n="hoursTitle"></span></h3>
+                <div id="hours-chart" class="chart"></div>
+            </div>
+        </div>
+        <p id="stats-empty" class="empty hidden"></p>
+    </section>
+
+    <!-- ==========================================================================
+         РЕБЁНОК
+         ========================================================================== -->
+
+    <section id="child-page" class="width-500 safe hidden">
+        <h2 id="child-page-title"></h2>
+
+        <div id="child-none" class="pad-20 col gap-20">
+            <p data-i18n="noChildText"></p>
+        </div>
+
+        <div id="child-profile" class="col gap-30">
+            <section class="pad-20 col gap-20">
+                <label class="field">
+                    <span class="label" data-i18n="name"></span>
+                    <input id="child-name-input" class="input" maxlength="40" autocomplete="off">
+                </label>
+                <div class="date-fields">
+                    <label class="label" for="child-birth-input" data-i18n="birthDate"></label>
+                    <label class="label" for="child-due-input" data-i18n="dueDate"></label>
+                    <input id="child-birth-input" class="input mono" type="text" inputmode="numeric"
+                           placeholder="31.12.2000" maxlength="10" autocomplete="off" autocapitalize="off"
+                           spellcheck="false">
+                    <input id="child-due-input" class="input mono" type="text" inputmode="numeric"
+                           placeholder="31.12.2000" maxlength="10" autocomplete="off" autocapitalize="off"
+                           spellcheck="false">
+                </div>
+                <p id="child-due-note" class="help small hidden" data-i18n="dueDateNote"></p>
+                <div class="row gap-15">
+                    <div class="field grow">
+                        <label class="label" data-i18n="gender"></label>
+                        <div id="child-gender" class="segment" style="--n:2;--i:1" role="group"
+                             data-i18n-aria-label="gender">
+                            <button type="button" data-gender="girl"></button>
+                            <button type="button" data-gender="boy" class="active"></button>
+                        </div>
+                    </div>
+                    <div class="field grow">
+                        <label class="label" for="child-weight-input" data-i18n="weightLabel"></label>
+                        <div class="unit-field">
+                            <input id="child-weight-input" class="input mono" type="text" inputmode="numeric"
+                                   placeholder="0" maxlength="5" autocomplete="off">
+                            <span class="unit" data-i18n="weightUnit"></span>
+                        </div>
+                    </div>
+                </div>
+                <button id="child-cancel" class="help small hidden" type="button" data-i18n="cancel"></button>
+            </section>
+
+            <div id="child-details" class="col gap-30">
+                <section class="pad-20 col gap-10">
+                    <h3 data-i18n="skillsTitle"></h3>
+                    <p class="help small" data-i18n="skillsNote"></p>
+                    <div id="skills"></div>
+                </section>
+
+                <section class="pad-20 col gap-10">
+                    <h3 data-i18n="interestsTitle"></h3>
+                    <p class="help small" data-i18n="interestsNote"></p>
+                    <div id="interests" class="chips" role="group" data-i18n-aria-label="interestsTitle"></div>
+                </section>
+
+                <section class="pad-20 col gap-15">
+                    <div class="col gap-5">
+                        <h3 data-i18n="conditionsTitle"></h3>
+                        <p class="help small" data-i18n="conditionsNote"></p>
+                    </div>
+                    <div class="field">
+                        <span class="label" data-i18n="durationLabel"></span>
+                        <div id="condition-duration" class="chips" role="group"
+                             data-i18n-aria-label="durationLabel"></div>
+                    </div>
+                    <div class="field">
+                        <span class="label" data-i18n="environmentLabel"></span>
+                        <div id="condition-environment" class="chips" role="group"
+                             data-i18n-aria-label="environmentLabel"></div>
+                    </div>
+                    <div class="field">
+                        <span class="label" data-i18n="intensityLabel"></span>
+                        <div id="condition-intensity" class="chips" role="group"
+                             data-i18n-aria-label="intensityLabel"></div>
+                    </div>
+                    <div class="field">
+                        <span class="label" data-i18n="effortLabel"></span>
+                        <div id="condition-effort" class="chips" role="group"
+                             data-i18n-aria-label="effortLabel"></div>
+                    </div>
+                    <div class="field">
+                        <span class="label" data-i18n="messLabel"></span>
+                        <div id="condition-mess" class="chips" role="group"
+                             data-i18n-aria-label="messLabel"></div>
+                    </div>
+                    <div class="field">
+                        <span class="label" data-i18n="materialsLabel"></span>
+                        <div id="condition-materials" class="chips" role="group"
+                             data-i18n-aria-label="materialsLabel"></div>
+                    </div>
+                </section>
+
+                <section class="pad-20 col gap-10">
+                    <button id="child-delete" class="red" data-i18n="deleteChild"></button>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         НАСТРОЙКИ
+         ========================================================================== -->
+
+    <section id="settings-page" class="width-500 safe hidden">
+        <div class="pad-20 col gap-10">
+            <p class="help small" data-i18n="privacyNote"></p>
+            <p class="help small" data-i18n="disclaimer"></p>
+        </div>
+
+        <a href="https://pay.cloudtips.ru/p/9e3a23d6" target="_blank" rel="noopener">
+            <svg class="icon">
+                <use href="sprite.svg#heart"></use>
+            </svg>
+            <span data-i18n="support"></span>
+        </a>
+        <a href="mailto:yuzhakov.gleb@gmail.com?subject=Kid%20Around">
+            <svg class="icon">
+                <use href="sprite.svg#chat"></use>
+            </svg>
+            <span data-i18n="mailTo"></span>
+        </a>
+        <a href="privacy.html" target="_blank">
+            <svg class="icon">
+                <use href="sprite.svg#shield"></use>
+            </svg>
+            <span data-i18n="privacy"></span>
+        </a>
+        <br>
+
+        <button id="export">
+            <svg class="icon">
+                <use href="sprite.svg#download"></use>
+            </svg>
+            <span data-i18n="exportData"></span>
+        </button>
+        <button id="import">
+            <svg class="icon">
+                <use href="sprite.svg#upload"></use>
+            </svg>
+            <span data-i18n="importData"></span>
+        </button>
+        <input id="import-input" type="file" accept="application/json,.json" hidden>
+
+        <button id="cloud-save">
+            <svg class="icon">
+                <use href="sprite.svg#cloud-up"></use>
+            </svg>
+            <span data-i18n="cloudSave"></span>
+        </button>
+        <div id="cloud-box" class="pad-20 col gap-10 hidden">
+            <p id="cloud-status" class="small" role="status"></p>
+            <div class="row gap-10">
+                <p id="cloud-key" class="mono grow"></p>
+                <button id="cloud-copy" class="icon-button" data-i18n-aria-label="cloudCopy">
+                    <svg class="tool">
+                        <use href="sprite.svg#copy"></use>
+                    </svg>
+                </button>
+            </div>
+            <p class="small help" data-i18n="cloudNote"></p>
+        </div>
+
+        <button id="restore">
+            <svg class="icon">
+                <use href="sprite.svg#cloud-down"></use>
+            </svg>
+            <span data-i18n="restore"></span>
+        </button>
+        <div id="restore-box" class="pad-20 row gap-10 hidden">
+            <textarea id="restore-key" class="input mono grow" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false"
+                      data-i18n-placeholder="cloudKey" data-i18n-aria-label="cloudKey"></textarea>
+            <button id="restore-apply" class="icon-button" data-i18n-aria-label="restoreApply">
+                <svg class="tool">
+                    <use href="sprite.svg#ok"></use>
+                </svg>
+            </button>
+        </div>
+
+        <br>
+
+        <button id="reset-preferences">
+            <svg class="icon">
+                <use href="sprite.svg#refresh"></use>
+            </svg>
+            <span data-i18n="resetPreferences"></span>
+        </button>
+
+        <button id="delete-all" class="red">
+            <svg class="icon">
+                <use href="sprite.svg#trash"></use>
+            </svg>
+            <span data-i18n="deleteAll"></span>
+        </button>
+    </section>
+
+</main>
+
+<div class="hidden">
+    <div id="calendars"></div>
+</div>
+
+<!-- ==========================================================================
+     НАВИГАЦИЯ
+     ========================================================================== -->
+
+<nav id="nav-bar" data-i18n-aria-label="navigation">
+    <div id="nav">
+        <button data-page="calendar" class="active" data-i18n-aria-label="calendar"
+                aria-current="page">
+            <svg>
+                <use href="sprite.svg#diary"></use>
+            </svg>
+        </button>
+        <button data-page="activity" data-i18n-aria-label="activity">
+            <svg>
+                <use href="sprite.svg#plus"></use>
+            </svg>
+        </button>
+        <button data-page="stats" data-i18n-aria-label="statistics">
+            <svg>
+                <use href="sprite.svg#stats"></use>
+            </svg>
+        </button>
+        <button data-page="child" data-i18n-aria-label="child">
+            <svg>
+                <use href="sprite.svg#child"></use>
+            </svg>
+        </button>
+        <button data-page="settings" data-i18n-aria-label="settings">
+            <svg>
+                <use href="sprite.svg#settings"></use>
+            </svg>
+        </button>
+    </div>
+</nav>
+
+<!-- ==========================================================================
+     ШТОРКИ И ОКНА
+     ========================================================================== -->
+
+<div id="overlay"></div>
+
+<div id="time-picker" class="sheet" role="dialog" aria-modal="true" data-i18n-aria-label="selectTime">
+    <header id="watch">
+        <button id="time-day" class="tap" type="button" data-i18n-aria-label="selectDate"></button>
+
+        <button id="time-hour" class="tap" type="button" data-i18n-aria-label="selectHour"></button>
+        <svg viewBox="0 0 6 24" width="6" height="24" aria-hidden="true">
+            <circle cx="3" cy="8" r="1" stroke="var(--text)" fill="none"/>
+            <circle cx="3" cy="16" r="1" stroke="var(--text)" fill="none"/>
+        </svg>
+        <button id="time-minute" class="tap" type="button" data-i18n-aria-label="selectMinute"></button>
+    </header>
+
+    <div id="clock">
+        <div id="white"></div>
+        <div id="black"></div>
+        <div id="center"></div>
+        <div id="line"></div>
+        <div id="hand"></div>
+    </div>
+
+    <div id="time-calendar" class="hidden">
+        <div id="time-weekdays" class="days"></div>
+        <div id="time-days" class="days"></div>
+    </div>
+
+    <footer>
+        <button id="time-prev" class="icon-button" type="button" data-i18n-aria-label="previous">
+            <svg class="tool">
+                <use href="sprite.svg#prev"></use>
+            </svg>
+        </button>
+        <button id="time-next" class="icon-button" type="button" data-i18n-aria-label="next">
+            <svg class="tool">
+                <use href="sprite.svg#next"></use>
+            </svg>
+        </button>
+        <button id="time-cancel" class="right" type="button" data-i18n="cancel"></button>
+        <button id="time-apply" class="accent" type="button">OK</button>
+    </footer>
+</div>
+
+<div id="chart-tip" role="tooltip" hidden></div>
+
+<div id="modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true">
+        <p id="question"></p>
+        <div class="actions">
+            <button id="modal-yes"></button>
+            <button id="modal-no" data-i18n="cancel"></button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

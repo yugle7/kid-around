@@ -1,0 +1,20 @@
+{
+  "id": "/kid-around/",
+  "name": "Вокруг малыша",
+  "short_name": "Вокруг малыша",
+  "description": "Игры и занятия с ребенком по возрасту, интересам и вашим силам.",
+  "scope": "/kid-around/",
+  "start_url": "/kid-around/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f6f4",
+  "theme_color": "#f7f6f4",
+  "lang": "ru",
+  "categories": ["kids", "lifestyle", "education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
