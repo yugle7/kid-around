@@ -86,6 +86,7 @@
     "ageMaxMonths": 6,
     "effort": 1,
     "art": "tummyTime",
+    "video": "82aWriyUC-I",
     "ru": {
       "title": "Время на животике",
       "description": "Короткие периоды бодрствования на животике под присмотром взрослого.",
@@ -404,6 +405,7 @@
     "intensity": "calm",
     "effort": 1,
     "art": "babyLegs",
+    "video": "aeyWR9b1oWM",
     "ru": {
       "title": "Погладим ножки",
       "description": "",
@@ -902,6 +904,7 @@
     "ageMaxMonths": 7,
     "effort": 1,
     "art": "tummyTime",
+    "video": "F81VylqnzGE",
     "ru": {
       "title": "Перевернись к игрушке",
       "description": "Игрушка сбоку побуждает малыша поворачиваться и переворачиваться.",
@@ -1419,6 +1422,7 @@
     "ageMaxMonths": 9,
     "effort": 1,
     "art": "treasureBasket",
+    "video": "8joLOYwlhfo",
     "ru": {
       "title": "Сидим с поддержкой",
       "description": "Играем сидя, пока малыш опирается на взрослого или подушки.",
@@ -1755,6 +1759,7 @@
     "ageMaxMonths": 40,
     "effort": 1,
     "art": "handSongs",
+    "video": "sqJ7vNbXovc",
     "ru": {
       "title": "Песенки с жестами",
       "description": "Потешки с движениями рук: «Ладушки», «Сорока-ворона».",
@@ -3816,7 +3821,7 @@
     "environment": "home",
     "intensity": "active",
     "effort": 2,
-    "art": "movement",
+    "art": "dance",
     "ru": {
       "title": "Музыка — замри!",
       "description": "",
@@ -4787,7 +4792,7 @@
     "environment": "either",
     "intensity": "calm",
     "effort": 1,
-    "art": "guess",
+    "art": "hideSeek",
     "ru": {
       "title": "Чего не стало?",
       "description": "",
@@ -5094,7 +5099,7 @@
     "environment": "outdoors",
     "intensity": "active",
     "effort": 3,
-    "art": "ballGames",
+    "art": "football",
     "ru": {
       "title": "Один на один",
       "description": "",
@@ -5280,7 +5285,7 @@
     "intensity": "calm",
     "effort": 2,
     "messy": true,
-    "art": "water",
+    "art": "ice",
     "ru": {
       "title": "Спаси зверей изо льда",
       "description": "",
@@ -5402,7 +5407,7 @@
     "environment": "home",
     "intensity": "calm",
     "effort": 1,
-    "art": "pretend",
+    "art": "shop",
     "ru": {
       "title": "Магазин",
       "description": "",
@@ -5457,7 +5462,7 @@
     "environment": "either",
     "intensity": "calm",
     "effort": 1,
-    "art": "conversation",
+    "art": "mirrorMe",
     "ru": {
       "title": "Угадай чувство",
       "description": "",
@@ -5580,7 +5585,7 @@
     "intensity": "calm",
     "effort": 1,
     "messy": true,
-    "art": "experiment",
+    "art": "milk",
     "ru": {
       "title": "Радуга в молоке",
       "video": "8SADQm6be-w",
@@ -5644,7 +5649,7 @@
     "intensity": "calm",
     "effort": 1,
     "messy": true,
-    "art": "experiment",
+    "art": "planting",
     "ru": {
       "title": "Огород на окне",
       "description": "",
@@ -5701,7 +5706,7 @@
     "environment": "either",
     "intensity": "active",
     "effort": 2,
-    "art": "movement",
+    "art": "mirrorMe",
     "ru": {
       "title": "Живое зеркало",
       "description": "",
@@ -5758,7 +5763,7 @@
     "environment": "either",
     "intensity": "active",
     "effort": 1,
-    "art": "movement",
+    "art": "dance",
     "ru": {
       "title": "Капитан сказал",
       "description": "",
@@ -5872,7 +5877,7 @@
     "environment": "either",
     "intensity": "calm",
     "effort": 1,
-    "art": "music",
+    "art": "movement",
     "ru": {
       "title": "Дождь из ладоней",
       "description": "",
@@ -6242,7 +6247,7 @@
     "environment": "either",
     "intensity": "active",
     "effort": 2,
-    "art": "guess",
+    "art": "treasureMap",
     "ru": {
       "title": "Карта сокровищ",
       "description": "",
@@ -7429,6 +7434,7 @@
     "intensity": "calm",
     "effort": 1,
     "art": "onChest",
+    "video": "uPV-RI9YplI",
     "ru": {
       "title": "На груди у мамы или папы",
       "description": "",
@@ -7611,6 +7617,7 @@
     "intensity": "calm",
     "effort": 1,
     "art": "babyLegs",
+    "video": "A5H1Kf1SAmE",
     "ru": {
       "title": "Мягко, гладко, пушисто",
       "description": "",
@@ -8068,6 +8075,1233 @@
       },
       "safety": [
         "On a changing table, always keep one hand on your baby."
+      ]
+    }
+  },
+  {
+    "id": "flamingo",
+    "ageMinMonths": 36,
+    "ageMaxMonths": 96,
+    "areas": [
+      "gross_motor"
+    ],
+    "skillTags": [
+      "balance",
+      "counting"
+    ],
+    "interestTags": [
+      "movement",
+      "animals"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [],
+    "environment": "either",
+    "intensity": "active",
+    "effort": 1,
+    "art": "flamingo",
+    "ru": {
+      "title": "Фламинго",
+      "description": "",
+      "goal": "Равновесие и сосредоточенность",
+      "instructions": [
+        "Встаньте рядом: вы оба — фламинго на болоте.",
+        "Подожмите одну ногу и вместе считайте вслух, сколько простоите.",
+        "Потрясите ногами и встаньте на другую.",
+        "Попробуйте побить свой рекорд."
+      ],
+      "variations": {
+        "easier": "Держитесь за руки или за стену",
+        "harder": "Закройте глаза или поднимите крылья"
+      },
+      "safety": [
+        "Играйте на нескользком полу, подальше от острых углов."
+      ]
+    },
+    "en": {
+      "title": "Flamingo",
+      "description": "",
+      "goal": "Balance and focus",
+      "instructions": [
+        "Stand side by side: you are both flamingos in a marsh.",
+        "Tuck up one leg and count aloud together to see how long you last.",
+        "Shake your legs out and switch sides.",
+        "Try to beat your own record."
+      ],
+      "variations": {
+        "easier": "Hold hands or touch the wall",
+        "harder": "Close your eyes or lift your wings"
+      },
+      "safety": [
+        "Play on a non-slip floor, away from sharp corners."
+      ]
+    }
+  },
+  {
+    "id": "fingerHello",
+    "ageMinMonths": 36,
+    "ageMaxMonths": 84,
+    "areas": [
+      "fine_motor",
+      "communication"
+    ],
+    "skillTags": [
+      "finger_skills",
+      "imitation"
+    ],
+    "interestTags": [
+      "calm"
+    ],
+    "difficulty": "medium",
+    "duration": 3,
+    "materials": [],
+    "environment": "either",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "fingers",
+    "ru": {
+      "title": "Пальчики здороваются",
+      "description": "",
+      "goal": "Ловкие пальцы",
+      "instructions": [
+        "Поднимите ладонь: большой палец вышел погулять.",
+        "Пусть он по очереди коснется указательного, среднего, безымянного и мизинца.",
+        "На каждое касание говорите «привет!» разными голосами.",
+        "Вернитесь обратно и смените руку."
+      ],
+      "variations": {
+        "easier": "Здоровайтесь пальцами с пальцами ребенка",
+        "harder": "Двумя руками сразу или с закрытыми глазами"
+      },
+      "safety": [
+        "Не торопите и не разгибайте пальцы ребенка силой."
+      ]
+    },
+    "en": {
+      "title": "Fingers say hello",
+      "description": "",
+      "goal": "Nimble fingers",
+      "instructions": [
+        "Hold up your hand: the thumb has gone for a walk.",
+        "Let it touch the first, middle, ring and little finger in turn.",
+        "Say \"hello!\" in a different voice at every touch.",
+        "Go back again and change hands."
+      ],
+      "variations": {
+        "easier": "Touch your fingers to your child's fingers",
+        "harder": "Use both hands at once or close your eyes"
+      },
+      "safety": [
+        "Do not rush or straighten your child's fingers by force."
+      ]
+    }
+  },
+  {
+    "id": "edible",
+    "ageMinMonths": 42,
+    "ageMaxMonths": 96,
+    "areas": [
+      "cognitive",
+      "gross_motor"
+    ],
+    "skillTags": [
+      "sorting",
+      "ball_skills",
+      "rules"
+    ],
+    "interestTags": [
+      "movement"
+    ],
+    "difficulty": "medium",
+    "duration": 5,
+    "materials": [
+      "ball"
+    ],
+    "environment": "either",
+    "intensity": "active",
+    "effort": 1,
+    "art": "catchBall",
+    "ru": {
+      "title": "Съедобное — несъедобное",
+      "description": "",
+      "goal": "Быстрое мышление и ловля мяча",
+      "instructions": [
+        "Встаньте или сядьте напротив друг друга.",
+        "Называйте слово и бросайте мяч: «яблоко!», «стул!».",
+        "Съедобное ловим, несъедобное отбиваем.",
+        "Через несколько слов поменяйтесь ролями."
+      ],
+      "variations": {
+        "easier": "Катайте мяч по полу",
+        "harder": "Ловить только фрукты или только то, что бывает красным"
+      },
+      "safety": [
+        "Берите мягкий мяч и бросайте не в лицо.",
+        "Уберите хрупкие вещи."
+      ]
+    },
+    "en": {
+      "title": "Can you eat it?",
+      "description": "",
+      "goal": "Quick thinking and catching",
+      "instructions": [
+        "Stand or sit facing each other.",
+        "Say a word and throw the ball: \"Apple!\", \"Chair!\"",
+        "Catch it if you can eat it, bat it away if you cannot.",
+        "Swap roles after a few words."
+      ],
+      "variations": {
+        "easier": "Roll the ball along the floor",
+        "harder": "Catch only fruit, or only things that can be red"
+      },
+      "safety": [
+        "Use a soft ball and do not aim at the face.",
+        "Move fragile things away."
+      ]
+    }
+  },
+  {
+    "id": "hotCold",
+    "ageMinMonths": 36,
+    "ageMaxMonths": 96,
+    "areas": [
+      "cognitive",
+      "communication"
+    ],
+    "skillTags": [
+      "problem_solving",
+      "understanding_words"
+    ],
+    "interestTags": [
+      "movement"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [
+      "toys"
+    ],
+    "environment": "home",
+    "intensity": "active",
+    "effort": 1,
+    "art": "hideSeek",
+    "ru": {
+      "title": "Горячо — холодно",
+      "description": "",
+      "goal": "Слушать подсказки и искать",
+      "instructions": [
+        "Покажите игрушку и спрячьте ее, пока ребенок не смотрит.",
+        "Пусть ищет, а вы подсказывайте: «холодно», «теплее», «горячо!».",
+        "Когда найдет, пусть спрячет сам, а ищете вы."
+      ],
+      "variations": {
+        "easier": "Спрячьте так, чтобы был виден краешек",
+        "harder": "Подсказывайте только громкостью хлопков"
+      },
+      "safety": [
+        "Не прячьте игрушку высоко, у плиты, розеток и окон."
+      ]
+    },
+    "en": {
+      "title": "Hot and cold",
+      "description": "",
+      "goal": "Listening to clues and searching",
+      "instructions": [
+        "Show a toy and hide it while your child is not looking.",
+        "Let them search while you give clues: \"cold\", \"warmer\", \"hot!\"",
+        "Once it is found, your child hides it and you search."
+      ],
+      "variations": {
+        "easier": "Leave one edge showing",
+        "harder": "Give clues only by clapping softer or louder"
+      },
+      "safety": [
+        "Do not hide the toy high up or near the cooker, sockets or windows."
+      ]
+    }
+  },
+  {
+    "id": "backDrawing",
+    "ageMinMonths": 42,
+    "ageMaxMonths": 96,
+    "areas": [
+      "sensory",
+      "social_emotional"
+    ],
+    "skillTags": [
+      "distinguishing",
+      "attention_focus"
+    ],
+    "interestTags": [
+      "calm",
+      "art"
+    ],
+    "difficulty": "medium",
+    "duration": 5,
+    "materials": [],
+    "environment": "home",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "backDrawing",
+    "ru": {
+      "title": "Рисунок на спине",
+      "description": "",
+      "goal": "Чувствовать прикосновение и угадывать",
+      "instructions": [
+        "Сядьте так, чтобы ребенок был к вам спиной.",
+        "Медленно нарисуйте пальцем на его спине круг, солнце или домик.",
+        "Пусть угадает, что получилось.",
+        "Подставьте свою спину."
+      ],
+      "variations": {
+        "easier": "Выбирать из двух: круг или черточка?",
+        "harder": "Рисуйте буквы и цифры"
+      },
+      "safety": [
+        "Остановитесь, если ребенку щекотно или неприятно."
+      ]
+    },
+    "en": {
+      "title": "Drawing on your back",
+      "description": "",
+      "goal": "Feeling a touch and guessing",
+      "instructions": [
+        "Sit so that your child has their back to you.",
+        "Slowly draw a circle, a sun or a house on their back with a finger.",
+        "Let them guess what it is.",
+        "Now offer your own back."
+      ],
+      "variations": {
+        "easier": "Give two choices: a circle or a line?",
+        "harder": "Draw letters and numbers"
+      },
+      "safety": [
+        "Stop if it tickles too much or feels unpleasant."
+      ]
+    }
+  },
+  {
+    "id": "clapWord",
+    "ageMinMonths": 42,
+    "ageMaxMonths": 96,
+    "areas": [
+      "cognitive",
+      "communication"
+    ],
+    "skillTags": [
+      "auditory_attention",
+      "attention_focus",
+      "rules"
+    ],
+    "interestTags": [
+      "animals",
+      "sounds"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [],
+    "environment": "either",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "conversation",
+    "ru": {
+      "title": "Хлопни на зверя",
+      "description": "",
+      "goal": "Внимательно слушать",
+      "instructions": [
+        "Договоритесь: услышал животное — хлопни.",
+        "Называйте слова подряд: «стол, кошка, ложка, медведь…».",
+        "Иногда ускоряйтесь или делайте паузу.",
+        "Пусть ребенок придумает слова для вас."
+      ],
+      "variations": {
+        "easier": "Говорите медленно и выделяйте зверей голосом",
+        "harder": "На зверя хлопать, на еду топать"
+      },
+      "safety": [
+        "Если ребенок ошибся, не считайте промахи: это игра."
+      ]
+    },
+    "en": {
+      "title": "Clap for an animal",
+      "description": "",
+      "goal": "Listening carefully",
+      "instructions": [
+        "Agree on the rule: clap when you hear an animal.",
+        "Say words one after another: \"table, cat, spoon, bear…\"",
+        "Speed up now and then, or pause.",
+        "Let your child think up words for you."
+      ],
+      "variations": {
+        "easier": "Speak slowly and stress the animals",
+        "harder": "Clap for animals, stamp for food"
+      },
+      "safety": [
+        "Do not count mistakes: it is only a game."
+      ]
+    }
+  },
+  {
+    "id": "whichHand",
+    "ageMinMonths": 36,
+    "ageMaxMonths": 72,
+    "areas": [
+      "cognitive",
+      "social_emotional"
+    ],
+    "skillTags": [
+      "turn_taking",
+      "attention_focus"
+    ],
+    "interestTags": [
+      "calm"
+    ],
+    "difficulty": "easy",
+    "duration": 3,
+    "materials": [
+      "socks"
+    ],
+    "environment": "either",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "whichHand",
+    "ru": {
+      "title": "В какой руке?",
+      "description": "",
+      "goal": "Наблюдательность и очередность",
+      "instructions": [
+        "Сверните маленький носок в комочек.",
+        "Спрячьте руки за спину, переложите носок и вытяните кулаки.",
+        "Пусть ребенок угадает, где он.",
+        "Поменяйтесь: теперь прячет он."
+      ],
+      "variations": {
+        "easier": "Перекладывайте носок на виду",
+        "harder": "Перекладывайте несколько раз и просите следить"
+      },
+      "safety": [
+        "Не берите мелкие предметы, которые можно проглотить."
+      ]
+    },
+    "en": {
+      "title": "Which hand?",
+      "description": "",
+      "goal": "Watching closely and taking turns",
+      "instructions": [
+        "Roll a small sock into a ball.",
+        "Hide your hands behind your back, swap the sock and hold out your fists.",
+        "Let your child guess where it is.",
+        "Swap: now they hide it."
+      ],
+      "variations": {
+        "easier": "Swap the sock in full view",
+        "harder": "Swap it several times and ask them to follow"
+      },
+      "safety": [
+        "Do not use small objects that could be swallowed."
+      ]
+    }
+  },
+  {
+    "id": "spoonWalk",
+    "ageMinMonths": 42,
+    "ageMaxMonths": 96,
+    "areas": [
+      "gross_motor",
+      "fine_motor"
+    ],
+    "skillTags": [
+      "balance",
+      "tool_use"
+    ],
+    "interestTags": [
+      "movement"
+    ],
+    "difficulty": "medium",
+    "duration": 5,
+    "materials": [
+      "spoons",
+      "socks"
+    ],
+    "environment": "home",
+    "intensity": "active",
+    "effort": 1,
+    "art": "spoonWalk",
+    "ru": {
+      "title": "Не урони!",
+      "description": "",
+      "goal": "Ровный шаг и точная рука",
+      "instructions": [
+        "Сверните носок в комочек и положите на большую ложку.",
+        "Отметьте старт и финиш.",
+        "Донесите носок до финиша и не уроните.",
+        "Уронили — поднимите и идите дальше."
+      ],
+      "variations": {
+        "easier": "Несите двумя руками в миске или в большом половнике",
+        "harder": "Обходите подушки или идите спиной вперед"
+      },
+      "safety": [
+        "Ходите шагом, а не бегом, и не берите ложку в рот.",
+        "Освободите дорогу от вещей."
+      ]
+    },
+    "en": {
+      "title": "Do not drop it!",
+      "description": "",
+      "goal": "Steady steps and a careful hand",
+      "instructions": [
+        "Roll a sock into a ball and put it on a big spoon.",
+        "Mark a start and a finish.",
+        "Carry the sock to the finish without dropping it.",
+        "If it falls, pick it up and go on."
+      ],
+      "variations": {
+        "easier": "Carry it in a bowl or a big ladle with both hands",
+        "harder": "Walk around cushions or backwards"
+      },
+      "safety": [
+        "Walk, do not run, and keep the spoon out of the mouth.",
+        "Clear the way first."
+      ]
+    }
+  },
+  {
+    "id": "oppositesGame",
+    "ageMinMonths": 48,
+    "ageMaxMonths": 96,
+    "areas": [
+      "communication"
+    ],
+    "skillTags": [
+      "understanding_words",
+      "memory"
+    ],
+    "interestTags": [
+      "sounds"
+    ],
+    "difficulty": "medium",
+    "duration": 5,
+    "materials": [],
+    "environment": "either",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "conversation",
+    "ru": {
+      "title": "Скажи наоборот",
+      "description": "",
+      "goal": "Новые слова и точная речь",
+      "instructions": [
+        "Начните с простого: «Большой, а наоборот?»",
+        "Называйте по очереди: горячий, быстрый, день, громко.",
+        "Покажите слово движением: высоко — на носочки, низко — присели.",
+        "Пусть ребенок загадает вам свое."
+      ],
+      "variations": {
+        "easier": "Показывайте оба предмета: большая и маленькая ложка",
+        "harder": "Скажите целую фразу наоборот: «Зимой холодно»"
+      },
+      "safety": [
+        "Если слово трудное, просто назовите ответ и играйте дальше."
+      ]
+    },
+    "en": {
+      "title": "Say the opposite",
+      "description": "",
+      "goal": "New words and clear speech",
+      "instructions": [
+        "Start with an easy one: \"Big. What is the opposite?\"",
+        "Take turns: hot, fast, day, loud.",
+        "Act the words out: high on tiptoe, low in a squat.",
+        "Let your child set one for you."
+      ],
+      "variations": {
+        "easier": "Show both things: a big spoon and a small one",
+        "harder": "Turn a whole sentence round: \"It is cold in winter\""
+      },
+      "safety": [
+        "If a word is hard, just say the answer and play on."
+      ]
+    }
+  },
+  {
+    "id": "noYesNo",
+    "ageMinMonths": 60,
+    "ageMaxMonths": 96,
+    "areas": [
+      "communication",
+      "cognitive"
+    ],
+    "skillTags": [
+      "rules",
+      "attention_focus"
+    ],
+    "interestTags": [
+      "calm"
+    ],
+    "difficulty": "challenging",
+    "duration": 5,
+    "materials": [],
+    "environment": "either",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "conversation",
+    "ru": {
+      "title": "«Да» и «нет» не говорить",
+      "description": "",
+      "goal": "Самоконтроль и находчивость",
+      "instructions": [
+        "Договоритесь: слова «да» и «нет» под запретом.",
+        "Задавайте вопросы: «Ты любишь суп?», «Сейчас ночь?»",
+        "Отвечать можно как угодно: «конечно», «ни за что».",
+        "Попался — теперь спрашивает он."
+      ],
+      "variations": {
+        "easier": "Запретите только одно слово",
+        "harder": "Запретите еще и цвета: черный и белый"
+      },
+      "safety": [
+        "Смейтесь вместе, а не над ошибкой."
+      ]
+    },
+    "en": {
+      "title": "Never say yes or no",
+      "description": "",
+      "goal": "Self-control and quick wits",
+      "instructions": [
+        "Agree that the words \"yes\" and \"no\" are banned.",
+        "Ask questions: \"Do you like soup?\", \"Is it night now?\"",
+        "Any other answer will do: \"of course\", \"not at all\".",
+        "Caught out? Now they ask the questions."
+      ],
+      "variations": {
+        "easier": "Ban just one word",
+        "harder": "Ban colours too: black and white"
+      },
+      "safety": [
+        "Laugh together, not at a mistake."
+      ]
+    }
+  },
+  {
+    "id": "listenStop",
+    "ageMinMonths": 0,
+    "ageMaxMonths": 14,
+    "areas": [
+      "sensory",
+      "communication"
+    ],
+    "skillTags": [
+      "auditory_attention",
+      "responding_to_voice"
+    ],
+    "interestTags": [
+      "sounds",
+      "nature"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [],
+    "environment": "outdoors",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "pram",
+    "ru": {
+      "title": "Остановимся и послушаем",
+      "description": "",
+      "goal": "Замечает звуки вокруг",
+      "instructions": [
+        "Остановите коляску в тихом месте.",
+        "Помолчите немного: что слышно?",
+        "Назовите звук и повторите его: «Ворона: кар!»",
+        "Посмотрите, повернет ли малыш голову, и идите дальше."
+      ],
+      "variations": {
+        "easier": "Слушайте один звук и просто назовите его",
+        "harder": "Покажите рукой, откуда идет звук, и подождите взгляда"
+      },
+      "safety": [
+        "Не отходите от коляски и ставьте ее на тормоз, когда останавливаетесь.",
+        "Выбирайте место подальше от громкой дороги."
+      ]
+    },
+    "en": {
+      "title": "Stop and listen",
+      "description": "",
+      "goal": "Notices the sounds around",
+      "instructions": [
+        "Stop the pram in a quiet place.",
+        "Say nothing for a moment: what can you hear?",
+        "Name the sound and copy it: \"A crow: caw!\"",
+        "See if your baby turns their head, then walk on."
+      ],
+      "variations": {
+        "easier": "Listen to one sound and just name it",
+        "harder": "Point to where the sound comes from and wait for a look"
+      },
+      "safety": [
+        "Stay by the pram and put the brake on whenever you stop.",
+        "Choose a place away from a noisy road."
+      ]
+    }
+  },
+  {
+    "id": "stopGo",
+    "ageMinMonths": 2,
+    "ageMaxMonths": 14,
+    "areas": [
+      "cognitive",
+      "social_emotional"
+    ],
+    "skillTags": [
+      "cause_effect",
+      "joint_attention"
+    ],
+    "interestTags": [
+      "movement"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [],
+    "environment": "outdoors",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "pram",
+    "ru": {
+      "title": "Стоп — поехали!",
+      "description": "",
+      "goal": "Ждет знакомых слов и радуется им",
+      "instructions": [
+        "Везите коляску ровно и спокойно.",
+        "Скажите «стоп!» и мягко остановитесь.",
+        "Подождите взгляда или звука, улыбнитесь.",
+        "Скажите «поехали!» и двигайтесь дальше."
+      ],
+      "variations": {
+        "easier": "Останавливайтесь реже и говорите тише",
+        "harder": "Сделайте паузу перед «поехали»: пусть малыш попросит звуком"
+      },
+      "safety": [
+        "Пристегните малыша, не бегите и не дергайте коляску.",
+        "Играйте на тротуаре или в парке, не у дороги."
+      ]
+    },
+    "en": {
+      "title": "Stop and go!",
+      "description": "",
+      "goal": "Waits for familiar words and enjoys them",
+      "instructions": [
+        "Push the pram smoothly and calmly.",
+        "Say \"stop!\" and come to a gentle halt.",
+        "Wait for a look or a sound, and smile.",
+        "Say \"off we go!\" and move on."
+      ],
+      "variations": {
+        "easier": "Stop less often and speak more softly",
+        "harder": "Pause before \"off we go\": let your baby ask with a sound"
+      },
+      "safety": [
+        "Strap your baby in, and do not run or jerk the pram.",
+        "Play on a pavement or in a park, not by the road."
+      ]
+    }
+  },
+  {
+    "id": "windScarf",
+    "ageMinMonths": 2,
+    "ageMaxMonths": 12,
+    "areas": [
+      "sensory"
+    ],
+    "skillTags": [
+      "visual_tracking",
+      "tactile_exploration"
+    ],
+    "interestTags": [
+      "textures",
+      "moving_objects",
+      "nature"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [
+      "scarf"
+    ],
+    "environment": "outdoors",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "wind",
+    "ru": {
+      "title": "Поймай ветер",
+      "description": "",
+      "goal": "Следит за движением и чувствует воздух",
+      "instructions": [
+        "Выйдите, когда ветер слабый.",
+        "Поднимите платок так, чтобы малыш видел, как он летает.",
+        "Скажите: «Это ветер! Ф-ф-ф».",
+        "Дайте потрогать краешек и уберите платок."
+      ],
+      "variations": {
+        "easier": "Просто покажите, как качаются ветки",
+        "harder": "Опускайте и поднимайте платок: «Нет ветра… есть ветер!»"
+      },
+      "safety": [
+        "Держите платок сами, не накрывайте лицо и не привязывайте его к коляске.",
+        "В сильный ветер и мороз не играйте."
+      ]
+    },
+    "en": {
+      "title": "Catch the wind",
+      "description": "",
+      "goal": "Follows movement and feels the air",
+      "instructions": [
+        "Go out when the wind is light.",
+        "Hold up a scarf so your baby can see it fly.",
+        "Say: \"That is the wind! Whoosh.\"",
+        "Let them touch the edge, then put the scarf away."
+      ],
+      "variations": {
+        "easier": "Just show how the branches sway",
+        "harder": "Lower and lift the scarf: \"No wind… wind!\""
+      },
+      "safety": [
+        "Hold the scarf yourself, never cover the face or tie it to the pram.",
+        "Do not play in strong wind or frost."
+      ]
+    }
+  },
+  {
+    "id": "handShadow",
+    "ageMinMonths": 4,
+    "ageMaxMonths": 14,
+    "areas": [
+      "sensory",
+      "cognitive"
+    ],
+    "skillTags": [
+      "visual_tracking",
+      "cause_effect"
+    ],
+    "interestTags": [
+      "moving_objects",
+      "faces"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [],
+    "environment": "outdoors",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "handShadow",
+    "ru": {
+      "title": "Тень машет ручкой",
+      "description": "",
+      "goal": "Замечает связь: рука — тень",
+      "instructions": [
+        "В солнечный день найдите светлую стену или асфальт.",
+        "Встаньте с малышом так, чтобы солнце было сзади.",
+        "Помашите рукой: «Смотри, тень тоже машет!»",
+        "Медленно помашите ручкой малыша."
+      ],
+      "variations": {
+        "easier": "Двигайте только одной рукой и медленно",
+        "harder": "Спрячьте руку и покажите снова: «Где тень?»"
+      },
+      "safety": [
+        "Следите, чтобы солнце не светило малышу в глаза, летом не задерживайтесь на солнце."
+      ]
+    },
+    "en": {
+      "title": "The shadow waves",
+      "description": "",
+      "goal": "Notices the link between hand and shadow",
+      "instructions": [
+        "On a sunny day find a light wall or pavement.",
+        "Stand with your baby so that the sun is behind you.",
+        "Wave: \"Look, the shadow is waving too!\"",
+        "Gently wave your baby's hand."
+      ],
+      "variations": {
+        "easier": "Move just one hand, slowly",
+        "harder": "Hide your hand and show it again: \"Where is the shadow?\""
+      },
+      "safety": [
+        "Keep the sun out of your baby's eyes, and in summer do not stay in the sun for long."
+      ]
+    }
+  },
+  {
+    "id": "meetAnimals",
+    "ageMinMonths": 5,
+    "ageMaxMonths": 16,
+    "areas": [
+      "communication",
+      "social_emotional"
+    ],
+    "skillTags": [
+      "joint_attention",
+      "understanding_words",
+      "gestures"
+    ],
+    "interestTags": [
+      "animals",
+      "sounds"
+    ],
+    "difficulty": "easy",
+    "duration": 10,
+    "materials": [],
+    "environment": "outdoors",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "pigeons",
+    "ru": {
+      "title": "Кого мы встретили?",
+      "description": "",
+      "goal": "Смотрит вместе с вами и узнает слова",
+      "instructions": [
+        "Гуляйте и ищите: голубь, собака, кошка.",
+        "Проследите, куда смотрит малыш, и покажите туда же.",
+        "Назовите и скажите, как он говорит: «Собака: гав!»",
+        "Помашите на прощание: «Пока, собака!»"
+      ],
+      "variations": {
+        "easier": "Выберите одного голубя и просто наблюдайте",
+        "harder": "Спросите «Где птичка?» и подождите взгляда"
+      },
+      "safety": [
+        "Смотрите издалека: не подносите малыша к животным и не давайте их трогать."
+      ]
+    },
+    "en": {
+      "title": "Who did we meet?",
+      "description": "",
+      "goal": "Looks along with you and learns words",
+      "instructions": [
+        "Walk and look out for a pigeon, a dog, a cat.",
+        "See where your baby is looking and point there too.",
+        "Name it and make its sound: \"A dog: woof!\"",
+        "Wave goodbye: \"Bye-bye, dog!\""
+      ],
+      "variations": {
+        "easier": "Choose one pigeon and simply watch",
+        "harder": "Ask \"Where is the bird?\" and wait for a look"
+      },
+      "safety": [
+        "Watch from a distance: do not bring your baby close to animals or let them touch."
+      ]
+    }
+  },
+  {
+    "id": "bigLeaf",
+    "ageMinMonths": 5,
+    "ageMaxMonths": 14,
+    "areas": [
+      "sensory"
+    ],
+    "skillTags": [
+      "tactile_exploration",
+      "distinguishing"
+    ],
+    "interestTags": [
+      "nature",
+      "textures"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [],
+    "environment": "outdoors",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "leaf",
+    "ru": {
+      "title": "Листик на ладошке",
+      "description": "",
+      "goal": "Знакомится с природой на ощупь",
+      "instructions": [
+        "Найдите большой чистый лист.",
+        "Покажите и назовите: «Лист. Гладкий».",
+        "Проведите им по ладошке малыша, держа лист в своей руке.",
+        "Сравните с корой или камнем: «А это шершавое»."
+      ],
+      "variations": {
+        "easier": "Только смотрите и называйте",
+        "harder": "Дайте два разных листа по очереди"
+      },
+      "safety": [
+        "Не давайте тянуть в рот: лист держите сами.",
+        "Не трогайте незнакомые растения и грибы, после игры протрите руки."
+      ]
+    },
+    "en": {
+      "title": "A leaf in your palm",
+      "description": "",
+      "goal": "Gets to know nature by touch",
+      "instructions": [
+        "Find a big clean leaf.",
+        "Show it and name it: \"A leaf. Smooth.\"",
+        "Stroke your baby's palm with it, keeping hold of it yourself.",
+        "Compare it with bark or a stone: \"And this is rough.\""
+      ],
+      "variations": {
+        "easier": "Just look and name",
+        "harder": "Offer two different leaves in turn"
+      },
+      "safety": [
+        "Keep it out of the mouth: hold the leaf yourself.",
+        "Avoid plants and mushrooms you do not know, and wipe hands afterwards."
+      ]
+    }
+  },
+  {
+    "id": "puddleMirror",
+    "ageMinMonths": 6,
+    "ageMaxMonths": 16,
+    "areas": [
+      "sensory",
+      "social_emotional"
+    ],
+    "skillTags": [
+      "visual_tracking",
+      "joint_attention"
+    ],
+    "interestTags": [
+      "water",
+      "faces"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [],
+    "environment": "outdoors",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "reflection",
+    "ru": {
+      "title": "Кто там в луже?",
+      "description": "",
+      "goal": "Рассматривает отражения",
+      "instructions": [
+        "После дождя найдите спокойную лужу.",
+        "Присядьте с малышом на руках и загляните в нее.",
+        "Скажите: «Там мы! А там небо».",
+        "Бросьте листик и посмотрите, как побежали круги."
+      ],
+      "variations": {
+        "easier": "Смотрите на отражение в витрине",
+        "harder": "Помашите: «Кто нам машет?»"
+      },
+      "safety": [
+        "Крепко держите малыша и не оставляйте его у воды даже на секунду.",
+        "Не играйте у дороги и на льду."
+      ]
+    },
+    "en": {
+      "title": "Who is in the puddle?",
+      "description": "",
+      "goal": "Looks at reflections",
+      "instructions": [
+        "After the rain find a still puddle.",
+        "Squat down with your baby in your arms and look in.",
+        "Say: \"There we are! And there is the sky.\"",
+        "Drop a leaf and watch the ripples run."
+      ],
+      "variations": {
+        "easier": "Look at your reflection in a shop window",
+        "harder": "Wave: \"Who is waving at us?\""
+      },
+      "safety": [
+        "Hold your baby firmly and never leave them near water, even for a second.",
+        "Do not play by the road or on ice."
+      ]
+    }
+  },
+  {
+    "id": "snowMitten",
+    "ageMinMonths": 5,
+    "ageMaxMonths": 16,
+    "areas": [
+      "sensory"
+    ],
+    "skillTags": [
+      "visual_tracking",
+      "tactile_exploration"
+    ],
+    "interestTags": [
+      "nature",
+      "textures"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [],
+    "environment": "outdoors",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "snowflake",
+    "season": "winter",
+    "ru": {
+      "title": "Снежинка на варежке",
+      "description": "",
+      "goal": "Видит снег и чувствует, что он холодный",
+      "instructions": [
+        "Поймайте снежинки на темную варежку.",
+        "Покажите малышу: «Смотри, снег! Белый».",
+        "На секунду коснитесь снегом его ладошки: «Холодный!»",
+        "Вытрите ладошку и наденьте варежку."
+      ],
+      "variations": {
+        "easier": "Только смотрите, как падает снег",
+        "harder": "Слепите маленький комок и покажите, как он рассыпается"
+      },
+      "safety": [
+        "Не давайте снег в рот и не держите ручку голой на морозе.",
+        "Гуляйте недолго, если ветрено или сильно холодно."
+      ]
+    },
+    "en": {
+      "title": "Snowflake on a mitten",
+      "description": "",
+      "goal": "Sees snow and feels that it is cold",
+      "instructions": [
+        "Catch some snowflakes on a dark mitten.",
+        "Show your baby: \"Look, snow! White.\"",
+        "Touch their palm with snow for a second: \"Cold!\"",
+        "Dry the palm and put the mitten back on."
+      ],
+      "variations": {
+        "easier": "Just watch the snow fall",
+        "harder": "Make a small snowball and show how it crumbles"
+      },
+      "safety": [
+        "Keep snow out of the mouth and do not leave the hand bare in the frost.",
+        "Keep it short if it is windy or very cold."
+      ]
+    }
+  },
+  {
+    "id": "parkBlanket",
+    "ageMinMonths": 2,
+    "ageMaxMonths": 9,
+    "areas": [
+      "gross_motor",
+      "sensory"
+    ],
+    "skillTags": [
+      "head_control",
+      "reaching",
+      "visual_tracking"
+    ],
+    "interestTags": [
+      "nature",
+      "movement"
+    ],
+    "difficulty": "easy",
+    "duration": 10,
+    "materials": [
+      "blanket",
+      "toys"
+    ],
+    "environment": "outdoors",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "parkBlanket",
+    "season": "summer",
+    "ru": {
+      "title": "На животике в парке",
+      "description": "",
+      "goal": "Крепкая спина и новые виды",
+      "instructions": [
+        "Расстелите плотный плед в тени на ровном месте.",
+        "Положите бодрого малыша на живот и лягте напротив.",
+        "Положите рядом игрушку или покажите травинку.",
+        "Переверните на спину, когда устанет, и смотрите на небо."
+      ],
+      "variations": {
+        "easier": "Положите малыша себе на грудь",
+        "harder": "Положите игрушку чуть сбоку, чтобы он потянулся"
+      },
+      "safety": [
+        "Играйте в тени, не сразу после кормления, и все время будьте рядом.",
+        "Проверьте траву вокруг: мусор, насекомые, камешки."
+      ]
+    },
+    "en": {
+      "title": "Tummy time in the park",
+      "description": "",
+      "goal": "A strong back and new sights",
+      "instructions": [
+        "Spread a thick blanket in the shade on level ground.",
+        "Lay your wide-awake baby on the tummy and lie down opposite.",
+        "Put a toy nearby or show a blade of grass.",
+        "Roll them onto the back when tired and look at the sky."
+      ],
+      "variations": {
+        "easier": "Lay your baby on your chest",
+        "harder": "Put the toy a little to the side so they reach for it"
+      },
+      "safety": [
+        "Play in the shade, not straight after a feed, and stay close all the time.",
+        "Check the grass around: litter, insects, small stones."
+      ]
+    }
+  },
+  {
+    "id": "grassFeet",
+    "ageMinMonths": 6,
+    "ageMaxMonths": 14,
+    "areas": [
+      "sensory",
+      "gross_motor"
+    ],
+    "skillTags": [
+      "tactile_exploration",
+      "standing"
+    ],
+    "interestTags": [
+      "nature",
+      "textures"
+    ],
+    "difficulty": "easy",
+    "duration": 5,
+    "materials": [],
+    "environment": "outdoors",
+    "intensity": "calm",
+    "effort": 1,
+    "art": "grassFeet",
+    "season": "summer",
+    "ru": {
+      "title": "Травка под ножками",
+      "description": "",
+      "goal": "Новые ощущения и опора на ноги",
+      "instructions": [
+        "Найдите чистую мягкую траву и снимите с малыша носочки.",
+        "Присядьте и держите его под мышки.",
+        "Опустите так, чтобы стопы коснулись травы.",
+        "Назовите: «Щекотно! Мягкая трава». Подождите, что он сделает."
+      ],
+      "variations": {
+        "easier": "Проведите травинкой по стопе",
+        "harder": "Сравните траву, плед и песок"
+      },
+      "safety": [
+        "Проверьте, нет ли в траве стекла, колючек и насекомых.",
+        "Не ставьте малыша на ноги дольше, чем ему нравится, и держите его вес сами."
+      ]
+    },
+    "en": {
+      "title": "Grass under the feet",
+      "description": "",
+      "goal": "New feelings and standing on the feet",
+      "instructions": [
+        "Find clean, soft grass and take off the socks.",
+        "Squat down and hold your baby under the arms.",
+        "Lower them until the feet touch the grass.",
+        "Name it: \"It tickles! Soft grass.\" Wait and see what they do."
+      ],
+      "variations": {
+        "easier": "Stroke the sole with a blade of grass",
+        "harder": "Compare grass, a blanket and sand"
+      },
+      "safety": [
+        "Check the grass for glass, thorns and insects.",
+        "Take the weight yourself and stop as soon as your baby has had enough."
       ]
     }
   }

@@ -1,14 +1,16 @@
 const APP_PREFIX = "kid-around";
-const CACHE_VERSION = "3.12.7";
+const CACHE_VERSION = "3.14.1";
 const CACHE = `${APP_PREFIX}_${CACHE_VERSION}`;
 
 // Files of pics/ used by the catalogue and AREA_ART
 const PICTURES = `
-    animals babyLegs ballGames birdFeeder blowing box calm cars chalk conversation cooking
-    crafts crawl cruising experiment faceToFace guess handSongs helping inArms lava mirror
-    movement music nature onChest painting peekaboo planes pretend puddles puppets rattleOver
-    reading rollBall running sand shadows snow soapBubbles tableGames tower treasureBasket
-    tummyTime walk washToys water
+    animals babyLegs backDrawing ballGames birdFeeder blowing box calm cars catchBall chalk
+    conversation cooking crafts crawl cruising dance experiment faceToFace fingers flamingo
+    football grassFeet guess handShadow handSongs helping hideSeek ice inArms lava leaf milk
+    mirror mirrorMe movement music nature onChest painting parkBlanket peekaboo pigeons
+    planes planting pram pretend puddles puppets rattleOver reading reflection rollBall
+    running sand shadows shop snow snowflake soapBubbles spoonWalk tableGames tower
+    treasureBasket treasureMap tummyTime walk washToys water whichHand wind
 `.trim().split(/\s+/);
 
 const APP_SHELL = [
