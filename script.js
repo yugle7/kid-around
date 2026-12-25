@@ -155,14 +155,14 @@ const STATUS_COLORS = {
     partially_completed: "var(--blue)",
     completed: "var(--green)",
 };
-const FEEDBACK_INTERESTS = ["liked", "neutral", "disliked"];
+const FEEDBACK_INTERESTS = ["hated", "disliked", "neutral", "liked", "loved"];
 const FEEDBACK_DIFFICULTIES = ["not_observed", "too_easy", "appropriate", "too_hard"];
 const REASONS = ["no_time", "no_materials", "child_not_in_mood", "not_suitable", "other"];
 const NEEDS_REASON = ["not_completed", "skipped"];
 
-const PREFERENCE_STEP = 25; // one liked or disliked response; repeated responses add up
+const PREFERENCE_STEP = 25; // one "good" or "bad" response, "super" and "awful" count twice; repeated responses add up
 const DIFFICULTY_STEP = 50; // one "too easy" or "too hard" response
-const INTEREST_SIGN = {liked: 1, disliked: -1};
+const INTEREST_SCORE = {hated: -2, disliked: -1, neutral: 0, liked: 1, loved: 2}; // nothing for "not_observed"
 const DIFFICULTY_SIGN = {too_easy: 1, too_hard: -1};
 const HALF_LIFE_DAYS = 60; // older feedback weighs less
 const INFERRED_HINT = 20; // inferred interest scores from this value are shown in the profile
@@ -232,7 +232,6 @@ const STRINGS = {
             "или найдите занятие в каталоге.",
         noActivityForAge: (max) => `Сейчас в каталоге есть занятия для детей до возраста: ${max}.`,
         played: "Поиграли",
-        moreFeedback: "Добавить подробности",
         more: "Подробнее",
         quickTitle: "Условия на сейчас",
         quick: {short: "5 минут", tired: "Мало сил", outdoors: "На улице"},
@@ -295,10 +294,12 @@ const STRINGS = {
             skipped: "Пропустили",
         },
         interestFeedback: {
-            liked: "Понравилось",
+            hated: "Ужасно",
+            disliked: "Плохо",
             neutral: "Так себе",
-            disliked: "Не понравилось",
-            not_observed: "Не заметно",
+            liked: "Хорошо",
+            loved: "Супер",
+            not_observed: "Не отмечено",
         },
         difficultyFeedback: {
             too_easy: "Слишком легко",
@@ -409,6 +410,7 @@ const STRINGS = {
         filterAge: "Возраст",
         filterDuration: "Длительность",
         filterInterest: "Интерес",
+        nameNotFound: "Нет подходящего занятия с таким названием.",
         nothingFound: "Ничего не нашлось. Попробуйте изменить поиск или фильтры.",
         catalogueError:
             "Не удалось загрузить каталог занятий. Подключитесь к интернету и откройте приложение снова.",
@@ -419,6 +421,7 @@ const STRINGS = {
         character: "Характер",
         difficultyTitle: "Сложность",
         materialsTitle: "Материалы",
+        video: "Посмотреть видео",
         noMaterials: "Ничего не нужно",
         instructions: "Как играть",
         variations: "Варианты",
@@ -634,8 +637,7 @@ const STRINGS = {
             "Nothing matches your conditions. Change them here or in your child's profile, or find an activity in the catalogue.",
         noActivityForAge: (max) => `The catalogue has activities for children up to ${max}.`,
         played: "We played",
-        moreFeedback: "Add details",
-        more: "More about it",
+        more: "More",
         quickTitle: "Conditions for now",
         quick: {short: "5 minutes", tired: "Low energy", outdoors: "Outdoors"},
         quickEmpty: "Nothing matches these conditions right now.",
@@ -697,10 +699,12 @@ const STRINGS = {
             skipped: "Skipped",
         },
         interestFeedback: {
-            liked: "Liked it",
+            hated: "Awful",
+            disliked: "Bad",
             neutral: "So-so",
-            disliked: "Didn't like it",
-            not_observed: "Not sure",
+            liked: "Good",
+            loved: "Super",
+            not_observed: "Not rated",
         },
         difficultyFeedback: {
             too_easy: "Too easy",
@@ -797,6 +801,7 @@ const STRINGS = {
         filterAge: "Age",
         filterDuration: "Duration",
         filterInterest: "Interest",
+        nameNotFound: "No suitable activity with this name.",
         nothingFound: "Nothing found. Try changing the search or the filters.",
         catalogueError: "Could not load the catalogue. Connect to the internet and open the app again.",
         years: (n) => `${n} ${n === 1 ? "year" : "years"}`,
@@ -806,6 +811,7 @@ const STRINGS = {
         character: "Kind",
         difficultyTitle: "Difficulty",
         materialsTitle: "Materials",
+        video: "Watch the video",
         noMaterials: "Nothing needed",
         instructions: "How to play",
         variations: "Variations",
@@ -1122,10 +1128,14 @@ const el = (tag, props, ...children) => {
     return node;
 };
 
-const normalize = (text) => text.toLowerCase().replaceAll("ё", "е");
+const wordsOf = (text) => text.toLowerCase().replaceAll("ё", "е").match(/[\p{L}\d]+/gu) ?? [];
 
-// The query matches beginnings of words: "лед" does not find "следы"
-const matchesQuery = (title, query) => ` ${normalize(title).replace(/[^\p{L}\d]+/gu, " ")}`.includes(query && ` ${query}`);
+// Every word of the query is the beginning of a word of the title: "лед" does not find "следы".
+// The ending of a long word may differ: "молоко" finds "в молоке"
+const matchesQuery = (title, query) => {
+    const words = wordsOf(title);
+    return wordsOf(query).every((q) => words.some((word) => word.startsWith(q.length > 4 ? q.slice(0, -1) : q)));
+};
 
 const debounce = (fn, ms) => {
     let timer = null;
@@ -1283,6 +1293,7 @@ const fbStatus = $("fb-status");
 const fbStatusValue = $("fb-status-value");
 const fbObserved = $("fb-observed");
 const fbInterest = $("fb-interest");
+const fbInterestValue = $("fb-interest-value");
 const fbInterestField = $("fb-interest-field");
 const fbDetails = $("fb-details");
 const fbDifficulty = $("fb-difficulty");
@@ -1726,10 +1737,10 @@ const learnedPreferences = (child) => {
             const fade = 0.5 ** (Math.max(0, daysBetween(date ?? dateKey(), dateKey())) / HALF_LIFE_DAYS);
             const add = (kind, id, points) =>
                 (prefs[kind][id] = clamp((prefs[kind][id] ?? 0) + points * fade, -100, 100));
-            const sign = INTEREST_SIGN[interest];
-            if (sign) {
-                activity.interestTags.forEach((tag) => add("interest", tag, sign * PREFERENCE_STEP));
-                add("activity", activityId, sign * PREFERENCE_STEP);
+            const score = INTEREST_SCORE[interest];
+            if (score) {
+                activity.interestTags.forEach((tag) => add("interest", tag, score * PREFERENCE_STEP));
+                add("activity", activityId, score * PREFERENCE_STEP);
             }
             if (reason === "not_suitable") add("activity", activityId, -PREFERENCE_STEP);
             const shift = DIFFICULTY_SIGN[difficulty];
@@ -2061,7 +2072,7 @@ const diaryItem = ({rec, feedback, activity, duration, performed}) =>
             "div",
             {className: "chips"},
             diaryBadge(S.feedbackStatuses[feedback.status], performed ? "good" : "bad"),
-            feedback.interest === "liked" && diaryBadge(S.interestFeedback.liked, "good"),
+            INTEREST_SCORE[feedback.interest] > 0 && diaryBadge(S.interestFeedback[feedback.interest], "good"),
             feedback.difficulty === "appropriate" && diaryBadge(S.difficultyFeedback.appropriate, "good"),
             feedback.reason && diaryBadge(S.reasons[feedback.reason], "warn"),
         ),
@@ -2272,6 +2283,7 @@ const openFeedback = (withDetails) => {
     show(activityConfirm);
     fbDetails.open = withDetails;
     renderFeedbackForm();
+    fbInterestField.scrollIntoView({block: "nearest"}); // above the save button, see scroll-margin
 };
 
 played.onclick = () => openFeedback(false);
@@ -2304,7 +2316,7 @@ const resetFeedback = (activity) => {
         date: saved?.date ?? todayRec.date,
         time: (saved && timeOf(saved)) || timeKey(),
         status: saved?.status ?? "completed",
-        interest: saved?.interest ?? "not_observed",
+        interest: saved?.interest ?? "liked",
         difficulty: saved?.difficulty ?? "not_observed",
         reason: saved?.reason ?? null,
         children: [todayRec.childId],
@@ -2343,7 +2355,7 @@ const renderActivity = () => {
     show(activityNoResult, !activity);
     show(activityDelete, saved);
     sharedNote.textContent = child ? "" : S.welcomeText;
-    activitySuggestions.replaceChildren();
+    renderActivitySuggestions();
     renderQuickConditions();
 
     const reasons = todayRec && !saved ? reasonsFor(activity, child) : [];
@@ -2392,13 +2404,16 @@ const activityButton = (activity, className, ...children) =>
         ...children,
     );
 
+// Only what suits the child now: by age, season, the profile and the chosen conditions, best first
 const renderActivitySuggestions = () => {
-    const query = normalize(activityName.value.trim());
-    const months = query && childMonths(activeChild());
-    const matches = catalogue.filter(
-        (a) => query && isAvailable(a) && a.ageMinMonths <= months && matchesQuery(a.title, query),
-    );
-    activitySuggestions.replaceChildren(...matches.slice(0, 5).map((a) => activityButton(a, "suggestion")));
+    const query = activityName.value;
+    const child = activeChild();
+    if (!child || !wordsOf(query).length) return activitySuggestions.replaceChildren();
+    const rows = rankActivities(child, activityDate || selectedDate || dateKey())
+        .filter(({activity}) => matchesQuery(activity.title, query))
+        .slice(0, 5)
+        .map(({activity}) => activityButton(activity, "suggestion"));
+    activitySuggestions.replaceChildren(...(rows.length ? rows : [el("p", {className: "help small", textContent: S.nameNotFound})]));
 };
 
 activityName.addEventListener(
@@ -2429,8 +2444,10 @@ activityRefresh.onclick = () => {
 
 // --- Feedback ---
 
+// A value that is not on the scale (an old record without an answer) puts the slider in the middle
 const renderRating = (input, output, key, values, labels) => {
-    setRange(input, values.indexOf(draft[key]));
+    const index = values.indexOf(draft[key]);
+    setRange(input, index < 0 ? input.max / 2 : index);
     output.textContent = labels[draft[key]];
 };
 
@@ -2458,14 +2475,9 @@ const renderFeedbackChildren = () => {
     );
 };
 
-const rateActivity = (interest) => {
-    draft.interest = draft.interest === interest ? "not_observed" : interest;
-    renderFeedbackForm();
-};
-
 const renderFeedbackForm = () => {
     renderRating(fbStatus, fbStatusValue, "status", FEEDBACK_STATUSES, S.feedbackStatuses);
-    renderChoices(fbInterest, FEEDBACK_INTERESTS, S.interestFeedback, (v) => v === draft.interest, rateActivity, "tap");
+    renderRating(fbInterest, fbInterestValue, "interest", FEEDBACK_INTERESTS, S.interestFeedback);
     renderRating(fbDifficulty, fbDifficultyValue, "difficulty", FEEDBACK_DIFFICULTIES, S.difficultyFeedback);
     renderChoices(fbReason, REASONS, S.reasons, (v) => v === draft.reason, (value) => {
         draft.reason = value;
@@ -2481,13 +2493,16 @@ const renderFeedbackForm = () => {
 };
 
 const bindRating = (input, values, key) => {
-    input.addEventListener("input", () => {
+    const rate = () => {
         draft[key] = values[+input.value];
         renderFeedbackForm();
-    });
+    };
+    input.addEventListener("input", rate);
+    input.addEventListener("click", rate); // a tap on the current position gives no input event
 };
 
 bindRating(fbStatus, FEEDBACK_STATUSES, "status");
+bindRating(fbInterest, FEEDBACK_INTERESTS, "interest");
 bindRating(fbDifficulty, FEEDBACK_DIFFICULTIES, "difficulty");
 fbDuration.addEventListener("input", () => setFeedbackDuration(Number(fbDuration.value)));
 fbComment.addEventListener("input", resizeComment);
@@ -2784,22 +2799,36 @@ const activityHeadContent = (a, reasons) => {
         areaMarks(a),
         el(
             "div",
-            {className: "activity-title"},
-            el("h1", {textContent: a.title}),
-            own && a.custom && !a.deleted && toolButton("edit", S.editActivity, () => openForm(a)),
-            own && toolButton("share", S.share, () => shareActivity(a)),
-            own && favoriteButton(a),
+            {},
+            el(
+                "div",
+                {className: "activity-title"},
+                el("h1", {textContent: a.title}),
+                own && a.custom && !a.deleted && toolButton("edit", S.editActivity, () => openForm(a)),
+                own && toolButton("share", S.share, () => shareActivity(a)),
+                own && favoriteButton(a),
+            ),
+            noteRow([minutesText(a.duration), S.environment[a.environment], ageRangeText(a)]),
         ),
-        noteRow([minutesText(a.duration), S.environment[a.environment], ageRangeText(a)]),
         reasons.length > 0 && noteRow(reasons),
         (a.description || a.goal) && el("p", {className: "lead", textContent: a.description || a.goal}),
     ].filter(Boolean);
 };
 
+// The video opens in YouTube: a player on the page would load its scripts and need the network
+const videoLink = (id) =>
+    el(
+        "a",
+        {className: "video accent", href: `https://www.youtube.com/watch?v=${id}`, target: "_blank", rel: "noopener"},
+        icon("video", "tool"),
+        S.video,
+    );
+
 // First what is needed to start playing, the rest is under "More"
 const activityContent = (a) => {
     const materials = phrase(a.materials.map((m) => S.materials[m])) || (a.custom ? "" : S.noMaterials);
     return [
+        a.video && videoLink(a.video),
         materials && facts([[S.materialsTitle, materials]]),
         a.instructions.length > 0 && block(S.instructions, listOf("ol", "steps", a.instructions)),
         a.safety.length > 0 && block(S.safety, listOf("ul", "bullets", a.safety), "safety"),
@@ -2951,7 +2980,7 @@ const renderActivities = () => {
         },
     );
 
-    const query = normalize(searchInput.value.trim());
+    const query = searchInput.value;
     const child = activeChild();
     const rank = new Map(child ? rankActivities(child, dateKey()).map(({activity}, i) => [activity.id, i]) : []);
     const list = catalogue.filter(
@@ -3906,8 +3935,9 @@ const renderFeedbackChart = (entries, buckets) => {
 
 const renderLiked = (entries) => {
     const positive = entries.filter(
-        ({feedback}) =>
-            feedback.status === "completed" || feedback.interest === "liked" || feedback.difficulty === "appropriate",
+        ({feedback: {status, interest, difficulty}}) =>
+            INTEREST_SCORE[interest] > 0 ||
+            (!(INTEREST_SCORE[interest] < 0) && (status === "completed" || difficulty === "appropriate")),
     );
     // The card stays for a mode without rows: it holds the switch
     if (!positive.length) return hideChart("liked-chart");

@@ -637,6 +637,11 @@ details summary {
     list-style: none;
 }
 
+#fb-details summary span {
+    font-size: inherit;
+    color: inherit;
+}
+
 details summary::-webkit-details-marker {
     display: none;
 }
@@ -699,8 +704,8 @@ details[open] summary .minus {
     font-size: 14px;
 }
 
-.facts dd {
-    padding-bottom: 10px;
+.facts dd:not(:last-child) {
+    padding-bottom: 14px;
 }
 
 /* Development areas */
@@ -818,6 +823,15 @@ nav .active > svg {
     gap: 18px;
 }
 
+/* Sections of the description stand further apart than the lines inside them */
+#activity-body {
+    gap: 34px;
+}
+
+#activity-page details[open] summary {
+    margin-bottom: 10px;
+}
+
 .activity h1 {
     font-size: 24px;
 }
@@ -830,6 +844,11 @@ nav .active > svg {
 
 .activity-title h1 {
     flex: 1;
+}
+
+/* The buttons are higher than a line of the title and must not push the notes away */
+.activity-title .icon-button {
+    margin: -5px 0;
 }
 
 .activity-title svg {
@@ -868,18 +887,6 @@ nav .active > svg {
     display: none;
 }
 
-#fb-interest {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-#fb-interest .tap {
-    padding: 0 6px;
-    font-size: 14px;
-    white-space: nowrap;
-}
-
 .notes {
     display: flex;
     flex-wrap: wrap;
@@ -893,7 +900,18 @@ nav .active > svg {
 .block {
     display: flex;
     flex-direction: column;
+    gap: 14px;
+}
+
+.video {
+    display: flex;
+    align-items: center;
     gap: 10px;
+    width: fit-content;
+}
+
+.video svg {
+    stroke: var(--accent);
 }
 
 .steps {
@@ -1229,6 +1247,10 @@ nav .active > svg {
     height: 2px;
     background: var(--accent);
     transform-origin: 0 50%;
+}
+
+#fb-interest-field {
+    scroll-margin-bottom: calc(110px + env(safe-area-inset-bottom));
 }
 
 #fb-comment {

@@ -79,7 +79,7 @@
                     <button class="tap add-child" data-i18n="addChild"></button>
                 </div>
 
-                <div id="activity-main" class="col gap-20">
+                <div id="activity-main" class="col gap-30">
                     <div id="activity-input" class="input-row">
                         <div class="row gap-10">
                             <button id="fb-date" type="button" aria-haspopup="dialog"
@@ -141,14 +141,17 @@
                         <button id="played" class="tap selected grow" type="button" data-i18n="played"></button>
                     </div>
 
-                    <section id="feedback-form" class="col gap-15 hidden">
+                    <section id="feedback-form" class="col gap-20 hidden">
                         <div id="fb-children-field" class="field">
                             <span class="label" data-i18n="whoPlayed"></span>
                             <div id="fb-children" class="chips" role="group" data-i18n-aria-label="whoPlayed"></div>
                         </div>
-                        <div id="fb-interest-field" class="col gap-10">
-                            <h3 data-i18n="feedbackTitle"></h3>
-                            <div id="fb-interest" role="group" data-i18n-aria-label="feedbackTitle"></div>
+                        <div id="fb-interest-field" class="field">
+                            <label class="row gap-10" for="fb-interest">
+                                <span data-i18n="feedbackTitle"></span> <span>—</span>
+                                <span id="fb-interest-value"></span>
+                            </label>
+                            <input type="range" id="fb-interest" min="0" max="4" step="1" value="2">
                         </div>
                         <details id="fb-details">
                             <summary>
@@ -158,7 +161,7 @@
                                 <svg class="minus">
                                     <use href="sprite.svg#minus"></use>
                                 </svg>
-                                <span data-i18n="moreFeedback"></span>
+                                <span data-i18n="more"></span>
                             </summary>
                             <div class="col gap-20">
                                 <div class="field">
@@ -192,12 +195,12 @@
                                     <textarea id="fb-comment" class="input" rows="2" maxlength="300"
                                               data-i18n-placeholder="commentPlaceholder"></textarea>
                                 </label>
-                                <button id="activity-delete" class="red" type="button" data-i18n="deleteEntry"></button>
                             </div>
                         </details>
                     </section>
 
                     <article id="activity-body" class="activity"></article>
+                    <button id="activity-delete" class="red" type="button" data-i18n="deleteEntry"></button>
                 </div>
             </div>
         </div>
