@@ -129,6 +129,6 @@
     </symbol>
 
     <symbol id="video" viewBox="0 0 24 24">
-        <path d="M5 4l13 8-13 8Z"/>
+        <path d="M8.41 6.1 L14.59 9.9 Q18 12 14.59 14.1 L8.41 17.9 Q5 20 5 16 L5 8 Q5 4 8.41 6.1 Z"/>
     </symbol>
 </svg>
