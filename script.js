@@ -195,7 +195,7 @@ const STRINGS = {
     ru: {
         locale: "ru-RU",
         appName: "Вокруг малыша",
-        units: {days: "дн.", weeks: "нед.", months: "мес.", years: "г.", minutes: "мин"},
+        units: {days: "дн", weeks: "нед", months: "мес", years: "г", minutes: "мин"},
         firstDay: "первый день",
 
         /* --- Navigation --- */
@@ -1096,12 +1096,15 @@ const ageOf = (birthDate, today = dateKey()) => {
     return {months, days: daysBetween(anniversary, today)};
 };
 
-// Age in months for sliders: "7 мес.", "2 г. 3 мес."
+// Between years and months, months and weeks: wider than the space after a number
+const AGE_GAP = "\u2003";
+
+// Age in months: "7 мес", "2 г  3 мес"
 const ageLabel = (months) => {
     const u = S.units;
     if (months < 24) return `${months} ${u.months}`;
     const rest = months % 12;
-    return `${Math.floor(months / 12)} ${u.years}` + (rest ? ` ${rest} ${u.months}` : "");
+    return `${Math.floor(months / 12)} ${u.years}` + (rest ? `${AGE_GAP}${rest} ${u.months}` : "");
 };
 
 const isCorrected = ({birthDate, dueDate}, date = dateKey()) =>
@@ -1116,7 +1119,7 @@ const formatAge = (birthDate) => {
     const weeks = Math.floor(days / 7);
     const u = S.units;
     if (months === 0) return weeks ? `${weeks} ${u.weeks}` : days ? `${days} ${u.days}` : S.firstDay;
-    if (months < 3 && weeks) return `${months} ${u.months} ${weeks} ${u.weeks}`;
+    if (months < 3 && weeks) return `${months} ${u.months}${AGE_GAP}${weeks} ${u.weeks}`;
     return ageLabel(months);
 };
 
@@ -2755,13 +2758,13 @@ const facts = (pairs) =>
         ...pairs.filter(Boolean).flatMap(([term, text]) => [el("dt", {textContent: term}), el("dd", {textContent: text})]),
     );
 
-// 9 → "9 мес.", 30 → "2,5 года"
+// 9 → "9 мес", 30 → "2,5 года"
 const ageText = (months) =>
     months < 24 && months !== 12 && months !== 18 ? `${months} ${S.units.months}` : S.years(Math.round(months / 6) / 2);
 
 // The unit is written once when it is the same: "0–3 мес", "2–5 лет", but "9 мес – 2 года"
 const ageRangeText = ({ageMinMonths: min, ageMaxMonths: max}) => {
-    const months = S.units.months.replace(".", "");
+    const {months} = S.units;
     const years = (n) => Math.round(n / 6) / 2;
     const isYears = (n) => n >= 24 || [0, 12, 18].includes(n);
     if (max < 24) return `${min === max ? "" : `${min}–`}${max} ${months}`;

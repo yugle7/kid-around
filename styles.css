@@ -1098,6 +1098,11 @@ nav .active > svg {
     padding-top: 0;
 }
 
+#cloud-box .row,
+#restore-box {
+    align-items: center;
+}
+
 #cloud-copy,
 #restore-apply {
     margin-right: -8px;
