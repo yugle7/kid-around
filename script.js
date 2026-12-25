@@ -267,9 +267,9 @@ const STRINGS = {
         ownActivities: "Свои",
         why: {
             favorite: "В избранном",
-            likes: (list) => `Нравится: ${list.toLowerCase()}`,
-            skill: (name) => `Навык: ${name.toLowerCase()}`,
-            area: (name) => `Давно не было: ${name.toLowerCase()}`,
+            likes: (list) => `Нравится — ${list.toLowerCase()}`,
+            skill: (name) => `Навык — ${name.toLowerCase()}`,
+            area: (name) => `Давно не было — ${name.toLowerCase()}`,
             season: "По сезону",
         },
 
@@ -672,9 +672,9 @@ const STRINGS = {
         ownActivities: "My own",
         why: {
             favorite: "A favourite",
-            likes: (list) => `Likes: ${list.toLowerCase()}`,
-            skill: (name) => `Skill: ${name.toLowerCase()}`,
-            area: (name) => `Not lately: ${name.toLowerCase()}`,
+            likes: (list) => `Likes – ${list.toLowerCase()}`,
+            skill: (name) => `Skill – ${name.toLowerCase()}`,
+            area: (name) => `Not lately – ${name.toLowerCase()}`,
             season: "In season",
         },
 
@@ -2795,23 +2795,28 @@ const noteRow = (texts) =>
 const activityHeadContent = (a, reasons) => {
     const own = a !== sharedActivity;
     return [
-        artBanner(a),
+        el(
+            "div",
+            {className: "activity-picture"},
+            artBanner(a),
+            own &&
+                el(
+                    "div",
+                    {className: "activity-tools"},
+                    favoriteButton(a),
+                    a.custom && !a.deleted && toolButton("edit", S.editActivity, () => openForm(a)),
+                    toolButton("share", S.share, () => shareActivity(a)),
+                ),
+        ),
         areaMarks(a),
         el(
             "div",
-            {},
-            el(
-                "div",
-                {className: "activity-title"},
-                el("h1", {textContent: a.title}),
-                own && a.custom && !a.deleted && toolButton("edit", S.editActivity, () => openForm(a)),
-                own && toolButton("share", S.share, () => shareActivity(a)),
-                own && favoriteButton(a),
-            ),
+            {className: "activity-title"},
+            el("h1", {textContent: a.title}),
             noteRow([minutesText(a.duration), S.environment[a.environment], ageRangeText(a)]),
         ),
-        reasons.length > 0 && noteRow(reasons),
         (a.description || a.goal) && el("p", {className: "lead", textContent: a.description || a.goal}),
+        reasons.length > 0 && listOf("ul", "reasons", reasons),
     ].filter(Boolean);
 };
 

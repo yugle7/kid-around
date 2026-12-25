@@ -837,25 +837,31 @@ nav .active > svg {
 }
 
 .activity-title {
-    display: flex;
-    align-items: flex-start;
     margin-top: -8px;
 }
 
-.activity-title h1 {
-    flex: 1;
+/* The buttons stand in a column in the corner: the scene in the middle stays open */
+.activity-picture {
+    position: relative;
 }
 
-/* The buttons are higher than a line of the title and must not push the notes away */
-.activity-title .icon-button {
-    margin: -5px 0;
+.activity-tools {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
 }
 
-.activity-title svg {
+.activity-tools .icon-button {
+    padding: 12px;
+}
+
+.activity-tools svg {
     stroke: var(--help);
 }
 
-.activity-title .favorite svg {
+.activity-tools .favorite svg {
     fill: var(--red);
     stroke: var(--red);
 }
@@ -890,11 +896,24 @@ nav .active > svg {
 .notes {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 20px;
+    gap: 4px 12px;
 }
 
 .lead {
     font-size: 18px;
+}
+
+/* Why this activity suits the child */
+.reasons {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    list-style: none;
+}
+
+.reasons li {
+    font-size: 14px;
+    color: var(--help);
 }
 
 .block {

@@ -1,5 +1,5 @@
 const APP_PREFIX = "kid-around";
-const CACHE_VERSION = "3.14.1";
+const CACHE_VERSION = "3.14.5";
 const CACHE = `${APP_PREFIX}_${CACHE_VERSION}`;
 
 // Files of pics/ used by the catalogue and AREA_ART
